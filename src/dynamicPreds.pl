@@ -1,11 +1,15 @@
 % Dynamic Predicates
-:- dynamic(pemain/1).
+
+% startGame
 :- dynamic(jumlahPemain/1).
 :- dynamic(listPemain/1).
+:- dynamic(urutanPemain/1).
+:- dynamic(sudahKeluar/1).
+:- dynamic(kartuPemain/2).
+:- dynamic(poinPemain/2).
+:- dynamic(trapPemain/2).
+
+
 :- dynamic(unta/1).
-:- dynamic(trap/3).
 :- dynamic(turn/1).
 :- dynamic(turnIndex/1).
-:- dynamic(urutan/2).
-:- dynamic(sudahKeluar/1).
-:- dynamic(kartu/2).
