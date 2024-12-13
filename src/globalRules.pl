@@ -10,9 +10,6 @@ get_length([_|T], Length) :-
 append_tail([], X, [X]).
 append_tail([H|T], X, [H|Result]) :- append_tail(T, X, Result).
 
-% Random between 1 and Length
-random_between(1, Length, X).
-
 % Rotate a list (left)
 rotate(List, N, Result) :-
     N > 0,
@@ -21,12 +18,12 @@ rotate(List, N, Result) :-
 
 rotate(List, N, Result) :-
     N < 0,
-    length_manual(List, Length),
+    get_length(List, Length),
     N1 is Length + (N mod Length),
     rotate(List, N1, Result).
 
 normalize_rotation(List, N, N1) :-
-    length_manual(List, Length),
+    get_length(List, Length),
     N1 is N mod Length.
 
 rotate_left([Head|Tail], N, Result) :-
