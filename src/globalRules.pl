@@ -33,3 +33,7 @@ rotate_left([Head|Tail], N, Result) :-
     rotate_left(Rotated, N1, Result).
 
 rotate_left(List, 0, List).
+
+% Check if an element is in a list
+isInList(_, []) :- fail.
+isInList(X, [H|T]) :- X == H; isInList(X, T).
