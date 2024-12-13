@@ -14,8 +14,9 @@ startGame :-
         urutanPemain(NewCurrentUrutan),
         write('Urutan Pemain: '), printUrutanPemain(NewCurrentUrutan),
 
-        % Inisialisasi kartu pemain
         nl, nl, write('Setiap pemain mendapatkan 4 kartu, 30 poin dan 1 trap.'), nl, nl,
+
+        % Inisialisasi kartu pemain
         initKartuPemain(NewCurrentUrutan),
 
         % Inisialisai poin pemain
@@ -24,7 +25,9 @@ startGame :-
         % Inisialisasi trap pemain
         nl, initTrapPemain(NewCurrentUrutan)
         
-    ; startGame
+    ; nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl,
+    write('Silakan input jumlah pemain kembali.'), nl, nl,
+    startGame
     ).
 
 
@@ -76,28 +79,24 @@ printUrutanPemain([H|T]) :-
     printUrutanPemain(T).
 
 
-initKartuPemain([H|[]]) :- 
-    asserta(kartuPemain(H, [merah, kuning, hijau, biru])), 
-    write('Kartu '), write(H), write(' : merah, kuning, hijau, biru.'), nl, !.
+initKartuPemain([]).
 initKartuPemain([H|T]) :-
     asserta(kartuPemain(H, [merah, kuning, hijau, biru])),
     write('Kartu '), write(H), write(' : merah, kuning, hijau, biru.'), nl,
     initKartuPemain(T).
 
 
-initPoinPemain([H|[]]) :- 
-    asserta(poinPemain(H, 30)), 
-    write('Poin '), write(H), write(' : 30.'), nl, !.
-initPoinPemain([H|T]) :-
-    asserta(poinPemain(H, 30)),
-    write('Poin '), write(H), write(' : 30.'), nl,
-    initPoinPemain(T).
-
-
-initTrapPemain([H|[]]) :-
-    asserta(trapPemain(H, 1)),
-    write('Trap '), write(H), write(' : 1.'), nl, !.
+initTrapPemain([]).
 initTrapPemain([H|T]) :-
+    Trap is 1,
     asserta(trapPemain(H, 1)),
-    write('Trap '), write(H), write(' : 1.'), nl,
+    write('Trap '), write(H), write(' : '), write(Trap), nl,
     initTrapPemain(T).
+
+
+initPoinPemain([]).
+initPoinPemain([H|T]) :-
+    Poin is 30,
+    asserta(poinPemain(H, Poin)),
+    write('Poin '), write(H), write(' : '), write(Poin), nl,
+    initPoinPemain(T).
