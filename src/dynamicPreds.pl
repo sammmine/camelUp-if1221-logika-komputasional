@@ -8,7 +8,7 @@
 :- dynamic(kartuPemain/2).
 :- dynamic(poinPemain/2).
 :- dynamic(trapPemain/2).
-
+:- dynamic(papanInvestasi/2).
 
 :- dynamic(unta/1).
 :- dynamic(turn/1).
