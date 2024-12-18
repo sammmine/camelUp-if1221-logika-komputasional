@@ -23,7 +23,9 @@ startGame :-
         nl, initPoinPemain(NewCurrentUrutan),
 
         % Inisialisasi trap pemain
-        nl, initTrapPemain(NewCurrentUrutan)
+        nl, initTrapPemain(NewCurrentUrutan),
+
+        game_in_progress
         
     ; nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl,
     write('Silakan input jumlah pemain kembali.'), nl, nl,
