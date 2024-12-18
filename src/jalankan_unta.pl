@@ -41,17 +41,24 @@ inisialisasi :-
     forall(member(Warna, WarnaUnta),
            assertz(posisi_unta(Warna, 1))).
 
-% Predikat untuk memindahkan unta
-pindah_unta(Warna, Langkah) :-
-    posisi_unta(Warna, PosisiLama),
-    PosisiBaru is PosisiLama + Langkah,
+% Predikat untuk memindahkan unta, dengan penyesuaian untuk warna putih
+pindah_unta(Warna, Langkah) :- 
+    (   Warna = putih -> 
+        PosisiBaru is PosisiLama - Langkah  % Unta putih berjalan mundur
+    ;   
+        PosisiBaru is PosisiLama + Langkah   % Unta lain berjalan maju
+    ),
     retract(posisi_unta(Warna, PosisiLama)),
     assertz(posisi_unta(Warna, PosisiBaru)).
 
-% Predikat untuk menangani tumpukan unta
-atur_tumpukan(Warna, Langkah) :-
+% Predikat untuk mengatur tumpukan unta, dengan penyesuaian untuk warna putih
+atur_tumpukan(Warna, Langkah) :- 
     posisi_unta(Warna, PosisiAwal),
-    PosisiBaru is PosisiAwal + Langkah,
+    (   Warna = putih -> 
+        PosisiBaru is PosisiAwal - Langkah
+    ;   
+        PosisiBaru is PosisiAwal + Langkah
+    ),
     % Unta yang berada di atas unta yang bergerak
     findall(Unta, (posisi_unta(Unta, PosisiAwal), Unta \= Warna), UntaDiAtas),
     % Pindahkan unta yang bergerak
@@ -59,6 +66,7 @@ atur_tumpukan(Warna, Langkah) :-
     asserta(posisi_unta(Warna, PosisiBaru)),
     % Pindahkan unta yang berada di atasnya
     pindahkan_tumpukan(UntaDiAtas, PosisiBaru).
+
 
 % Memindahkan tumpukan unta ke posisi baru
 pindahkan_tumpukan([], _).
