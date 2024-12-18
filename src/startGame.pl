@@ -1,4 +1,7 @@
 startGame :-
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
+    nl, write('SELAMAT DATANG DI GAME CAMEL UP!'), nl, nl,
+
     write('Masukkan jumlah pemain: '),
     read(InputJumlahPemain),
     (validasiJumlahPemain(InputJumlahPemain) ->
@@ -12,7 +15,7 @@ startGame :-
         asserta(urutanPemain([])),
         randomizeUrutanPemain(CurrentListPemain, InputJumlahPemain),
         urutanPemain(NewCurrentUrutan),
-        write('Urutan Pemain: '), printUrutanPemain(NewCurrentUrutan),
+        nl, write('Urutan Pemain: '), printUrutanPemain(NewCurrentUrutan),
 
         nl, nl, write('Setiap pemain mendapatkan 4 kartu, 30 poin dan 1 trap.'), nl, nl,
 
@@ -25,12 +28,24 @@ startGame :-
         % Inisialisasi trap pemain
         nl, initTrapPemain(NewCurrentUrutan),
 
-        game_in_progress
-        
+        % Start the game
+        nl, write('GAME SIAP DIMULAI!'),
+
+        menu_utama
+    
     ; nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl,
     write('Silakan input jumlah pemain kembali.'), nl, nl,
     startGame
     ).
+
+
+menu_utama :-
+    nl, nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+    write('Berikut Command-Command Yang Dapat Kamu Lakukan:'), nl,
+    write('1. cek_info        --> Melihat Detail Tiap Pemain'), nl,
+    write('2. displayMap      --> Melihat Board Permainan'), nl,
+    write('3. papan_investasi --> Melihat Papan Investasi Untuk Semua Unta'), nl,
+    write('3. next_turn       --> Melanjutkan Giliran Pemain'), nl.
 
 
 validasiJumlahPemain(X) :-

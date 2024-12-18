@@ -1,5 +1,5 @@
-game_in_progress :-
-    % Init pemain sekarang bermain game
+next_turn :-
+    % Init pemain sekarang 
     urutanPemain(UrutanPemain),
     [PemainSekarang|_] = UrutanPemain,
     asserta(giliran(PemainSekarang)),
@@ -12,26 +12,19 @@ game_in_progress :-
     nl, write('1. INVESTASI'),
     nl, write('2. JALANKAN UNTA'),
     nl, write('3. PASANG TRAP'),
-    nl, write('4. CEK INFO PEMAIN'),
-    nl, write('5. LIHAT MAP'),
-    nl, write('6. LIHAT PAPAN INVESTASI'),
     nl, nl, write('Your choice, '), write(PemainSekarang), write('... Pick carefully = '), read(InputChoice), nl,
     (
-        % InputChoice = 1 -> investasi;
-        % InputChoice = 2 -> jalankanUnta;
-        % InputChoice = 3 -> pasangTrap;
-        InputChoice = 4 -> cek_info;
-        % InputChoice = 5 -> lihatMap;
-        % InputChoice = 6 -> lihatPapanInvestasi;
+        InputChoice = 1 -> write('investasi');
+        InputChoice = 2 -> write('jalankanUnta');
+        InputChoice = 3 -> write('pasangTrap');
 
-        nl, write('Invalid input!'), nl, game_in_progress
+        nl, write('Invalid input!'), next_turn
     ),
     
-    % Init pemain selanjutnya
+    % Init pemain selanjutnya dan rotate urutan pemain
     rotate(UrutanPemain, 1, UrutanPemainBaru),
     [PemainBerikutnya|_] = UrutanPemainBaru,
     retract(urutanPemain(UrutanPemain)),
     asserta(urutanPemain(UrutanPemainBaru)),
     retract(giliran(PemainSekarang)),
-    asserta(giliran(PemainBerikutnya)),
-    nl, write('next pemain = '), write(PemainBerikutnya).
+    asserta(giliran(PemainBerikutnya)).
