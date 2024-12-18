@@ -1,0 +1,87 @@
+% Fakta-fakta awal
+warna_unta([merah, biru, hijau, kuning, putih]).
+petak_awal(1).
+poin_awal(10).
+
+% Predikat untuk menjalankan dadu warna dan angka
+:- dynamic(dadu_warna_keluar/1).
+dadu_warna_keluar([]).
+
+% Fungsi untuk memilih elemen acak dari daftar
+pilih_acak(List, Elemen) :-
+    length(List, Panjang),
+    Panjang > 0,
+    random(0, Panjang, Indeks),
+    nth0(Indeks, List, Elemen). % Indeks dimulai dari 0
+
+% Fungsi untuk mengacak dadu warna
+acak_dadu_warna(Warna) :-
+    warna_unta(WarnaTersedia),
+    dadu_warna_keluar(WarnaKeluar),
+    subtract(WarnaTersedia, WarnaKeluar, SisaWarna),
+    (   SisaWarna = [] -> % Jika semua warna sudah keluar, reset daftar
+        retractall(dadu_warna_keluar(_)),
+        assertz(dadu_warna_keluar([])),
+        acak_dadu_warna(Warna)
+    ;   pilih_acak(SisaWarna, Warna),
+        retract(dadu_warna_keluar(WarnaKeluar)),
+        assertz(dadu_warna_keluar([Warna|WarnaKeluar]))
+    ).
+
+% Fungsi untuk mengacak dadu angka
+acak_dadu_angka(Angka) :-
+    random(1, 7, Angka). % random(1, 7) menghasilkan angka 1 sampai 6
+
+% Predikat untuk menggerakkan unta
+:- dynamic(posisi_unta/2).
+
+% Inisialisasi posisi unta di garis awal
+inisialisasi :-
+    warna_unta(WarnaUnta),
+    forall(member(Warna, WarnaUnta),
+           assertz(posisi_unta(Warna, 1))).
+
+% Predikat untuk memindahkan unta
+pindah_unta(Warna, Langkah) :-
+    posisi_unta(Warna, PosisiLama),
+    PosisiBaru is PosisiLama + Langkah,
+    retract(posisi_unta(Warna, PosisiLama)),
+    assertz(posisi_unta(Warna, PosisiBaru)).
+
+% Predikat untuk menangani tumpukan unta
+atur_tumpukan(Warna, Langkah) :-
+    posisi_unta(Warna, PosisiAwal),
+    PosisiBaru is PosisiAwal + Langkah,
+    % Unta yang berada di atas unta yang bergerak
+    findall(Unta, (posisi_unta(Unta, PosisiAwal), Unta \= Warna), UntaDiAtas),
+    % Pindahkan unta yang bergerak
+    retract(posisi_unta(Warna, PosisiAwal)),
+    asserta(posisi_unta(Warna, PosisiBaru)),
+    % Pindahkan unta yang berada di atasnya
+    pindahkan_tumpukan(UntaDiAtas, PosisiBaru).
+
+% Memindahkan tumpukan unta ke posisi baru
+pindahkan_tumpukan([], _).
+pindahkan_tumpukan([Unta|UntaLain], PosisiBaru) :-
+    retract(posisi_unta(Unta, _)),
+    asserta(posisi_unta(Unta, PosisiBaru)),
+    pindahkan_tumpukan(UntaLain, PosisiBaru).
+
+% Jalankan unta dan tambahkan poin
+jalankanUnta_main :-
+    write('Dadu dikocok...'), nl,
+    acak_dadu_warna(Warna),
+    acak_dadu_angka(Langkah),
+    write('Dadu Angka: '), write(Langkah), nl,
+    write('Dadu Warna: '), write(Warna), nl,
+    atur_tumpukan(Warna, Langkah),
+    write('Unta '), write(Warna),
+    write(' bergerak sebanyak '), write(Langkah), write(' langkah...'), nl.
+
+% Predikat untuk memulai permainan
+jalankanUnta :-
+    inisialisasi,
+    repeat, % Perulangan tanpa batas
+    jalankanUnta_main.
+
+% displayMap()
