@@ -9,7 +9,8 @@
 :- dynamic(poinPemain/2).
 :- dynamic(trapPemain/2).
 
+% game_in_progress
+:- dynamic(giliran/1).
 
 :- dynamic(unta/1).
 :- dynamic(turn/1).
-:- dynamic(turnIndex/1).
