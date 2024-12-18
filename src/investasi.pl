@@ -1,7 +1,3 @@
-pemain(wafi).
-
-:- dynamic(papanInvestasi/2).
-
 papanInvestasi(merah, []).
 papanInvestasi(biru, []).
 papanInvestasi(kuning, []).
