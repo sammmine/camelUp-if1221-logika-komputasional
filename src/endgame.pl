@@ -1,3 +1,4 @@
+
 compute_PoinAkhir(_, _, []) :- !.
 compute_PoinAkhir(Pemain, UrutanPilih, [Unta|Tail]) :- (
                                                         UrutanPilih = 1 ->
