@@ -14,7 +14,9 @@
 :- dynamic(posisi_unta/2).   % posisi_unta(Warna, Posisi)
 :- dynamic(ketinggian_unta/2). % ketinggian_unta(Warna, Ketinggian)
 :- dynamic(pilihanKartuPemain/2).
+% next_turn
 :- dynamic(giliran/1).
+% investasi
+:- dynamic(invest_unta/2).
 :- dynamic(unta/1).
-:- dynamic(sisa_trap/2).
 :- dynamic(isEndgame/0).

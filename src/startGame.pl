@@ -1,4 +1,7 @@
 startGame :-
+    retractall(pemain(_)),
+    retractall(listPemain(_)),
+    retractall(urutanPemain(_)),
     (
         game_in_progress -> 
             nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
@@ -29,6 +32,12 @@ startGame :-
 
             % Inisialisasi kartu pemain
             initKartuPemain(NewCurrentUrutan),
+
+            % Inisialisasi investasi
+            asserta(invest_unta(merah, [])),
+            asserta(invest_unta(kuning, [])),
+            asserta(invest_unta(hijau, [])),
+            asserta(invest_unta(biru, [])),
 
             % Inisialisai poin pemain
             nl, initPoinPemain(NewCurrentUrutan),

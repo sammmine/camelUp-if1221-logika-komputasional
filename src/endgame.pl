@@ -1,48 +1,42 @@
-%scoring
+
 compute_PoinAkhir(_, _, []) :- !.
 compute_PoinAkhir(Pemain, UrutanPilih, [Unta|Tail]) :- (
-                                                        UrutanPilih =:= 1 ->
+                                                        UrutanPilih = 1 ->
                                                         leaderboard_Unta(List),
                                                         find_in_Leaderboard(Unta, List, Rank),
                                                         (
-                                                          Rank =:= 1 ->
+                                                          Rank = 1 ->
                                                             add_poinPemain(Pemain, 50),
                                                          ;
-                                                          Rank =:= 2 -> 
+                                                          Rank = 2 -> 
                                                             add_poinPemain(Pemain, 30),
                                                          ;
-                                                          Rank =:= 3 ; Rank =:= 4 ->
+                                                          Rank = 3 ; Rank = 4 ->
                                                             add_poinPemain(Pemain, 20)
                                                         ),
                                                         ;
-                                                         UrutanPilih =:= 2 -> 
+                                                         UrutanPilih = 2 -> 
                                                           add_poinPemain(Pemain, 10),
                                                         ;
-                                                         UrutanPilih =:= 3 ->
+                                                         UrutanPilih = 3 ->
                                                           add_poinPemain(Pemain, 5)
                                                        ),
                                                        NextUrutan is UrutanPilih + 1,
                                                        compute_PoinAkhir(Pemain, NextUrutan, Tail).
 
-
-
-
 add_poinPemain(Pemain, Poin) :- retract(poinPemain(Pemain, PoinPemain)), PoinPemain1 is PoinPemain + Poin,
-                                assertz(poinPemain(Pemain, PoinPemain1)).
+                                asserta(poinPemain(Pemain, PoinPemain1)).
 
 reset_poinPemain(Pemain) :- poinPemain(Pemain, 0).
-
-/* finish line */
-%komputasiskor
 
 leaderboard_Unta([]).
 
 find_in_Leaderboard(Unta, [Unta|_], Rank) :- !. 
-find_in_Leaderboard(Unta, [_|Tail], Rank) :- Rank1 is Rank + 1,find_in_Leaderboard(Unta, Tail, Rank1).
+find_in_Leaderboard(Unta, [_|Tail], Rank) :- Rank1 is Rank + 1, find_in_Leaderboard(Unta, Tail, Rank1).
 
 add_to_UntaRank(6) :- !.
 add_to_UntaRank(Height) :- posisi(Unta, _, Height), retract(leaderboard_Unta(List)) 
-                           assertz(leaderboard_Unta([Unta|List])), Height1 is Height + 1,
+                           asserta(leaderboard_Unta([Unta|List])), Height1 is Height + 1,
                            add_to_UntaRank(Height1).
 
 set_UntaRank(1) :- !.
@@ -54,7 +48,6 @@ set_UntaRank(X) :-
                    X1 is X - 1,
                    set_UntaRank(X1).
 
-
 max_Score(_, 0).
 
 find_Winner([Pemain|Tail]) :- set_UntaRank(16),
@@ -65,13 +58,22 @@ find_Winner([Pemain|Tail]) :- set_UntaRank(16),
                               (
                                   PoinAkhir > MaxScore ->
                                   retract(max_Score(Pemain0,Score)),
-                                  assertz(max_Score(Pemain, PoinAkhir)),
+                                  asserta(max_Score(Pemain, PoinAkhir)),
                               ),
                               find_Winner(Tail).
 
-
-Winner :- listPemain(List),
-          find_Winner(List),
-          max_Score(Pemain, Score),
-          format('Selamat!! ~w menang dengan ~w poin',[Pemain, Score]).
+endGame :-
+    (
+        is_endgame -> 
+            nl, write('GAME OVER.....'), nl,
+            listPemain(List),
+            find_Winner(List),
+            max_Score(Pemain, Score),
+            format('SELAMAT, ~w MENANG DENGAN ~w POIN!!!',[Pemain, Score])
+        ;
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+        write('Permainan Belum Berakhir...'), nl,
+        write('Silakan Selesaikan Permainan Terlebih Dahulu!'), nl,
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
+    ).
 
