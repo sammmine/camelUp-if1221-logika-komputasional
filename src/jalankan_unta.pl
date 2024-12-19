@@ -1,7 +1,7 @@
 % Fakta-fakta awal
 warna_unta([merah, biru, hijau, kuning, putih]).
 petak_awal(1).
-poin_awal(10).
+poin_awal(30).
 
 % Predikat untuk menjalankan dadu warna dan angka
 :- dynamic(dadu_warna_keluar/1).
@@ -30,28 +30,34 @@ acak_dadu_warna(Warna) :-
 
 % Fungsi untuk mengacak dadu angka
 acak_dadu_angka(Angka) :-
-    random(1, 7, Angka). % random(1, 7) menghasilkan angka 1 sampai 6
+    random(1, 7, Angka). % kalau (1,6) yang keluar nanti cuman 1-5
 
 % Predikat untuk menggerakkan unta
 :- dynamic(posisi_unta/2).
+:- dynamic(ketinggian_unta/2).
 
-% Inisialisasi posisi unta di garis awal
+% Inisialisasi posisi unta di garis awal dan ketinggian unta di posisi awal
 inisialisasi :-
     warna_unta(WarnaUnta),
     forall(member(Warna, WarnaUnta),
-           assertz(posisi_unta(Warna, 1))).
+           (assertz(posisi_unta(Warna, 1)), % Semua unta mulai di posisi 1
+            assertz(ketinggian_unta(Warna, 0)))).
 
-% Predikat untuk memindahkan unta, dengan penyesuaian untuk warna putih
+% Fungsi untuk memindahkan unta hanya jika warna yang sama keluar
 pindah_unta(Warna, Langkah) :- 
+    posisi_unta(Warna, PosisiLama),
     (   Warna = putih -> 
-        PosisiBaru is PosisiLama - Langkah  % Unta putih berjalan mundur
+        PosisiBaru is PosisiLama - Langkah  % Unta putih bergerak mundur
     ;   
-        PosisiBaru is PosisiLama + Langkah   % Unta lain berjalan maju
+        PosisiBaru is PosisiLama + Langkah   % Unta lain bergerak maju
     ),
     retract(posisi_unta(Warna, PosisiLama)),
-    assertz(posisi_unta(Warna, PosisiBaru)).
+    asserta(posisi_unta(Warna, PosisiBaru)),
 
-% Predikat untuk mengatur tumpukan unta, dengan penyesuaian untuk warna putih
+    % Mengatur ketinggian berdasarkan posisi unta
+    update_ketinggian(Warna, PosisiBaru).
+
+% Memperbarui ketinggian unta yang baru bergerak
 atur_tumpukan(Warna, Langkah) :- 
     posisi_unta(Warna, PosisiAwal),
     (   Warna = putih -> 
@@ -59,14 +65,25 @@ atur_tumpukan(Warna, Langkah) :-
     ;   
         PosisiBaru is PosisiAwal + Langkah
     ),
+
     % Unta yang berada di atas unta yang bergerak
     findall(Unta, (posisi_unta(Unta, PosisiAwal), Unta \= Warna), UntaDiAtas),
+
     % Pindahkan unta yang bergerak
     retract(posisi_unta(Warna, PosisiAwal)),
     asserta(posisi_unta(Warna, PosisiBaru)),
-    % Pindahkan unta yang berada di atasnya
-    pindahkan_tumpukan(UntaDiAtas, PosisiBaru).
 
+    % Pindahkan unta yang berada di atasnya
+    pindahkan_tumpukan(UntaDiAtas, PosisiBaru),
+
+    % Update ketinggian unta yang baru bergerak
+    retract(ketinggian_unta(Warna, _)),
+    findall(Unta, posisi_unta(Unta, PosisiBaru), UntaDiPosisiBaru), % Temukan semua unta di posisi yang baru
+    length(UntaDiPosisiBaru, NewKetinggian), % Hitung jumlah unta di posisi yang baru
+    assertz(ketinggian_unta(Warna, NewKetinggian)),
+
+    % Update ketinggian unta-unta yang berada di atasnya
+    update_ketinggian(UntaDiAtas, PosisiBaru).
 
 % Memindahkan tumpukan unta ke posisi baru
 pindahkan_tumpukan([], _).
@@ -75,21 +92,37 @@ pindahkan_tumpukan([Unta|UntaLain], PosisiBaru) :-
     asserta(posisi_unta(Unta, PosisiBaru)),
     pindahkan_tumpukan(UntaLain, PosisiBaru).
 
+% Fungsi untuk memperbarui ketinggian unta
+update_ketinggian(Warna, PosisiBaru) :-
+    % Menemukan unta yang berada di posisi yang lebih tinggi
+    findall(Unta, (posisi_unta(Unta, Posisi), Posisi > PosisiBaru), UntaDiAtas),
+    length(UntaDiAtas, Ketinggian),
+    NewKetinggian is Ketinggian + 1, % Jika ada unta di atasnya, ketinggiannya bertambah
+    retract(ketinggian_unta(Warna, _)),
+    assertz(ketinggian_unta(Warna, NewKetinggian)).
+
+% % Menampilkan posisi akhir dan ketinggian unta (buat debugging)
+% display_akhir :-
+%     write('Posisi dan ketinggian unta akhir:'), nl,
+%     warna_unta(WarnaUnta),
+%     forall(member(Warna, WarnaUnta),
+%            (   posisi_unta(Warna, Posisi),
+%                ketinggian_unta(Warna, NewKetinggian),
+%                format('Unta ~w: Posisi = ~w, Ketinggian = ~w~n', [Warna, Posisi, NewKetinggian]))).
+
 % Jalankan unta dan tambahkan poin
-jalankanUnta_main :-
+jalankanUnta_loop :-
     write('Dadu dikocok...'), nl,
     acak_dadu_warna(Warna),
     acak_dadu_angka(Langkah),
     write('Dadu Angka: '), write(Langkah), nl,
     write('Dadu Warna: '), write(Warna), nl,
-    atur_tumpukan(Warna, Langkah),
+    pindah_unta(Warna, Langkah),
     write('Unta '), write(Warna),
-    write(' bergerak sebanyak '), write(Langkah), write(' langkah...'), nl.
+    write(' bergerak sebanyak '), write(Langkah), write(' langkah...').
 
 % Predikat untuk memulai permainan
 jalankanUnta :-
     inisialisasi,
     repeat, % Perulangan tanpa batas
-    jalankanUnta_main.
-
-% displayMap()
+    jalankanUnta_loop.
