@@ -31,21 +31,38 @@ startGame :-
         % Start the game
         nl, write('GAME SIAP DIMULAI!'),
 
-        menu_utama
-    
+        % Init pemain pertama 
+        urutanPemain(UrutanPemain),
+        [PemainSekarang|_] = UrutanPemain,
+        asserta(giliran(PemainSekarang)),
+
+        % Play, untuk pemain pertama
+        nl, nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+        write('Hey, '), write(PemainSekarang), write('!'),
+        main_menu
+        
     ; nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl,
     write('Silakan input jumlah pemain kembali.'), nl, nl,
     startGame
     ).
 
 
-menu_utama :-
-    nl, nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
-    write('Berikut Command-Command Yang Dapat Kamu Lakukan:'), nl,
-    write('1. cek_info        --> Melihat Detail Tiap Pemain'), nl,
-    write('2. displayMap      --> Melihat Board Permainan'), nl,
-    write('3. papan_investasi --> Melihat Papan Investasi Untuk Semua Unta'), nl,
-    write('3. next_turn       --> Melanjutkan Giliran Pemain'), nl.
+main_menu :- 
+        nl, write('Giliran Kamu Sekarang! Selamat Bermain!'), nl,
+        nl, write('Kamu Dapat Menjalankan Command Berikut: '),
+        nl, write('1. investasi       --> Investasi Pada Satu Unta'),
+        nl, write('2. jalankanUnta    --> Jalankan Satu Unta'),
+        nl, write('3. pasangTrap      --> Pasang Trap Pada Petak'),
+        nl, write('4. cek_info        --> Melihat Detail Tiap Pemain'),
+        nl, write('5. displayMap      --> Melihat Board Permainan'),
+        nl, write('6. papan_investasi --> Melihat Papan Investasi Untuk Semua Unta').
+
+
+belum_jalan_menu :-
+        nl, write('Kamu Dapat Menjalankan Command Berikut: '),
+        nl, write('1. investasi       --> Investasi Pada Satu Unta'),
+        nl, write('2. jalankanUnta    --> Jalankan Satu Unta'),
+        nl, write('3. pasangTrap      --> Pasang Trap Pada Petak').
 
 
 validasiJumlahPemain(X) :-
@@ -57,6 +74,9 @@ inputNamaPemain(0, Jumlah) :- !.
 inputNamaPemain(Count, Jumlah) :-
     PrintNomor is Jumlah - Count + 1,
     write('Masukkan nama pemain '), write(PrintNomor), write(': '), read(Pemain),
+    
+    % Error handling nama pemain sama
+
     listPemain(OldListPemain),
     append_tail(OldListPemain, Pemain, Result),
     retract(listPemain(OldListPemain)),
@@ -67,7 +87,7 @@ inputNamaPemain(Count, Jumlah) :-
 
 /* Algoritma Randomize Urutan Pemain:
 1. Ambil list pemain
-2. Rotate list pemain sejumlah hasil angka random_between
+2. Rotate list pemain sejumlah hasil angka random
 3. Ambil head dan append ke list urutan pemain
 4. Randomize, dan rotate lagi, sampai list pemain kosong */
 randomizeUrutanPemain([H|_], 1) :- 

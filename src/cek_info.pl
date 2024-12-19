@@ -1,4 +1,5 @@
 cek_info :-
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
     write('Masukkan nama pemain: '),
     read(NamaPemain),
     listPemain(CurrentListPemain),
@@ -12,6 +13,5 @@ cek_info :-
             trapPemain(NamaPemain, Z), write(Z), nl
     
     ; nl, write('Maaf, nama pemain tersebut tidak ditemukan...'), nl,
-    write('Silakan input nama pemain kembali.'), nl, nl,
     cek_info
     ).
