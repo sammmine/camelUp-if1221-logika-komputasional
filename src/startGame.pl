@@ -1,4 +1,7 @@
 startGame :-
+    retractall(pemain(_)),
+    retractall(listPemain(_)),
+    retractall(urutanPemain(_)),
     (
         game_in_progress -> 
             nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
