@@ -36,6 +36,9 @@ startGame :-
             % Inisialisasi trap pemain
             nl, initTrapPemain(NewCurrentUrutan),
 
+            % Inisialisasi posisi unta
+            inisialisasi_jalankan_unta,
+
             % Start the game
             nl, nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
             nl, write('GAME SIAP DIMULAI!'), nl,
