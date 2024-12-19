@@ -17,3 +17,6 @@
 
 % next_turn
 :- dynamic(giliran/1).
+
+% investasi
+:- dynamic(invest_unta/2).
