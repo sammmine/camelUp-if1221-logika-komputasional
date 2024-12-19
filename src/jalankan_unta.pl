@@ -68,10 +68,11 @@ pindah_unta(Warna, Langkah) :-
     ;   
         PosisiBaru is PosisiLama + Langkah   % Unta lain bergerak maju
     ),
+    pindah_unta_helper(Warna,PosisiBaru).
+
+pindah_unta_helper(Warna,PosisiBaru) :-
     retract(posisi_unta(Warna, PosisiLama)),
     asserta(posisi_unta(Warna, PosisiBaru)),
-
-    % Mengatur ketinggian berdasarkan posisi unta
     update_ketinggian(Warna, PosisiBaru).
 
 % Memperbarui ketinggian unta yang baru bergerak
@@ -84,11 +85,12 @@ atur_tumpukan(Warna, Langkah) :-
     ),
 
     % Unta yang berada di atas unta yang bergerak
-    findall(Unta, (posisi_unta(Unta, PosisiAwal), Unta \= Warna), UntaDiAtas),
+    findall(Unta, (posisi_unta(Unta, PosisiAwal), Unta \= Warna, 
+    ketinggian_unta(Warna, K1), ketinggian_unta(Unta, K2),
+    K1 < K2), UntaDiAtas),
 
     % Pindahkan unta yang bergerak
-    retract(posisi_unta(Warna, PosisiAwal)),
-    asserta(posisi_unta(Warna, PosisiBaru)),
+    pindah_unta_helper(Warna, PosisiBaru),
 
     % Pindahkan unta yang berada di atasnya
     pindahkan_tumpukan(UntaDiAtas, PosisiBaru),
@@ -99,14 +101,12 @@ atur_tumpukan(Warna, Langkah) :-
     length(UntaDiPosisiBaru, NewKetinggian), % Hitung jumlah unta di posisi yang baru
     assertz(ketinggian_unta(Warna, NewKetinggian)),
 
-    % Update ketinggian unta-unta yang berada di atasnya
-    update_ketinggian(UntaDiAtas, PosisiBaru).
+    
 
 % Memindahkan tumpukan unta ke posisi baru
 pindahkan_tumpukan([], _).
 pindahkan_tumpukan([Unta|UntaLain], PosisiBaru) :-
-    retract(posisi_unta(Unta, _)),
-    asserta(posisi_unta(Unta, PosisiBaru)),
+    pindah_unta_helper(Unta, PosisiBaru),
     pindahkan_tumpukan(UntaLain, PosisiBaru).
 
 % Fungsi untuk memperbarui ketinggian unta
@@ -135,7 +135,7 @@ jalankanUnta :-
     acak_dadu_angka(Langkah),
     write('Dadu Angka: '), write(Langkah), nl,
     write('Dadu Warna: '), write(Warna), nl,
-    pindah_unta(Warna, Langkah),
+    atur_tumpukan(Warna, Langkah),
     write('Unta '), write(Warna),
     write(' bergerak sebanyak '), write(Langkah), write(' langkah...').
 
