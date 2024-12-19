@@ -14,11 +14,24 @@ pilih_acak(List, Elemen) :-
     random(0, Panjang, Indeks),
     nth0(Indeks, List, Elemen). % Indeks dimulai dari 0
 
+% Check if an element is in a list
+isInList(_, []) :- fail.
+isInList(X, [H|T]) :- X == H; isInList(X, T).
+
+% Immplementasi hapus list
+hapus_elemen([], _, []).
+hapus_elemen([H|T], RemoveList, Result) :-
+    isInList(H, RemoveList),
+    hapus_elemen(T, RemoveList, Result).
+hapus_elemen([H|T], RemoveList, [H|Result]) :-
+    \+ isInList(H, RemoveList),
+    hapus_elemen(T, RemoveList, Result).
+
 % Fungsi untuk mengacak dadu warna
 acak_dadu_warna(Warna) :-
     warna_unta(WarnaTersedia),
     dadu_warna_keluar(WarnaKeluar),
-    subtract(WarnaTersedia, WarnaKeluar, SisaWarna),
+    hapus_elemen(WarnaTersedia, WarnaKeluar, SisaWarna),
     (   SisaWarna = [] -> % Jika semua warna sudah keluar, reset daftar
         retractall(dadu_warna_keluar(_)),
         assertz(dadu_warna_keluar([])),
@@ -30,7 +43,7 @@ acak_dadu_warna(Warna) :-
 
 % Fungsi untuk mengacak dadu angka
 acak_dadu_angka(Angka) :-
-    random(1, 7, Angka). % kalau (1,6) yang keluar nanti cuman 1-5
+    random(1, 7, Angka).
 
 % Predikat untuk menggerakkan unta
 :- dynamic(posisi_unta/2).
@@ -39,9 +52,13 @@ acak_dadu_angka(Angka) :-
 % Inisialisasi posisi unta di garis awal dan ketinggian unta di posisi awal
 inisialisasi :-
     warna_unta(WarnaUnta),
-    forall(member(Warna, WarnaUnta),
-           (assertz(posisi_unta(Warna, 1)), % Semua unta mulai di posisi 1
-            assertz(ketinggian_unta(Warna, 0)))).
+    inisialisasi_unta(WarnaUnta).
+
+inisialisasi_unta([]).
+inisialisasi_unta([Warna|T]) :-
+    assertz(posisi_unta(Warna, 1)), % Semua unta mulai di posisi 1
+    assertz(ketinggian_unta(Warna, 0)), % Semua unta mulai dengan ketinggian 0
+    inisialisasi_unta(T).
 
 % Fungsi untuk memindahkan unta hanya jika warna yang sama keluar
 pindah_unta(Warna, Langkah) :- 
@@ -101,17 +118,17 @@ update_ketinggian(Warna, PosisiBaru) :-
     retract(ketinggian_unta(Warna, _)),
     assertz(ketinggian_unta(Warna, NewKetinggian)).
 
-% % Menampilkan posisi akhir dan ketinggian unta (buat debugging)
-% display_akhir :-
-%     write('Posisi dan ketinggian unta akhir:'), nl,
-%     warna_unta(WarnaUnta),
-%     forall(member(Warna, WarnaUnta),
-%            (   posisi_unta(Warna, Posisi),
-%                ketinggian_unta(Warna, NewKetinggian),
-%                format('Unta ~w: Posisi = ~w, Ketinggian = ~w~n', [Warna, Posisi, NewKetinggian]))).
+% Menampilkan posisi akhir dan ketinggian unta (buat debugging)
+cekPosisiKetinggian :-
+    write('Posisi dan ketinggian unta akhir:'), nl,
+    warna_unta(WarnaUnta),
+    forall(member(Warna, WarnaUnta),
+           (   posisi_unta(Warna, Posisi),
+               ketinggian_unta(Warna, NewKetinggian),
+               format('Unta ~w: Posisi = ~w, Ketinggian = ~w~n', [Warna, Posisi, NewKetinggian]))).
 
 % Jalankan unta dan tambahkan poin
-jalankanUnta_loop :-
+jalankanUnta_main :-
     write('Dadu dikocok...'), nl,
     acak_dadu_warna(Warna),
     acak_dadu_angka(Langkah),
@@ -124,5 +141,4 @@ jalankanUnta_loop :-
 % Predikat untuk memulai permainan
 jalankanUnta :-
     inisialisasi,
-    repeat, % Perulangan tanpa batas
-    jalankanUnta_loop.
+    jalankanUnta_main.
