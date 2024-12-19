@@ -78,8 +78,13 @@ pindah_unta_helper(Warna,PosisiBaru) :-
 % Memperbarui ketinggian unta yang baru bergerak
 atur_tumpukan(Warna, Langkah) :- 
     posisi_unta(Warna, PosisiAwal),
-    (   Warna = putih -> 
-        PosisiBaru is PosisiAwal - Langkah
+    (   Warna = putih ->
+        (
+            PosisiAwal = 2 -> PosisiBaru is 2;
+            PosisiAwal = 1 -> PosisiBaru is (PosisiAwal + 16 - Langkah);
+            (PosisiAwal - Langkah) =< 1 -> PosisiBaru is 2;
+            PosisiBaru is PosisiAwal - Langkah
+        )
     ;   
         PosisiBaru is PosisiAwal + Langkah
     ),
