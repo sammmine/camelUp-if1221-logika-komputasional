@@ -83,28 +83,24 @@ atur_tumpukan(Warna, Langkah) :-
     ;   
         PosisiBaru is PosisiAwal + Langkah
     ),
-
     % Unta yang berada di atas unta yang bergerak
     findall(Unta, (posisi_unta(Unta, PosisiAwal), Unta \= Warna, 
     ketinggian_unta(Warna, K1), ketinggian_unta(Unta, K2),
     K1 < K2), UntaDiAtas),
-
     % Pindahkan unta yang bergerak
     pindah_unta_helper(Warna, PosisiBaru),
-
     % Pindahkan unta yang berada di atasnya
     pindahkan_tumpukan(UntaDiAtas, PosisiBaru),
-
     % Update ketinggian unta yang baru bergerak
     retract(ketinggian_unta(Warna, _)),
     findall(Unta, posisi_unta(Unta, PosisiBaru), UntaDiPosisiBaru), % Temukan semua unta di posisi yang baru
     length(UntaDiPosisiBaru, NewKetinggian), % Hitung jumlah unta di posisi yang baru
-    assertz(ketinggian_unta(Warna, NewKetinggian)),
+    assertz(ketinggian_unta(Warna, NewKetinggian)).
 
     
 
 % Memindahkan tumpukan unta ke posisi baru
-pindahkan_tumpukan([], _).
+pindahkan_tumpukan([], _) :- !.
 pindahkan_tumpukan([Unta|UntaLain], PosisiBaru) :-
     pindah_unta_helper(Unta, PosisiBaru),
     pindahkan_tumpukan(UntaLain, PosisiBaru).
@@ -127,15 +123,27 @@ cekPosisiKetinggian :-
                ketinggian_unta(Warna, NewKetinggian),
                format('Unta ~w: Posisi = ~w, Ketinggian = ~w~n', [Warna, Posisi, NewKetinggian]))).
 
+update_poin_dari_jalankan_unta(Pemain) :-
+    poinPemain(Pemain, PoinAwal),
+    PoinAkhir is PoinAwal + 10,
+    retract(poinPemain(Pemain, PoinAwal)),
+    asserta(poinPemain(Pemain,PoinAkhir)).
+
 % Jalankan unta dan tambahkan poin
 jalankanUnta :-
-    write('Dadu dikocok...'), nl,
-    acak_dadu_warna(Warna),
-    acak_dadu_angka(Langkah),
-    write('Dadu Angka: '), write(Langkah), nl,
-    write('Dadu Warna: '), write(Warna), nl,
-    atur_tumpukan(Warna, Langkah),
-    write('Unta '), write(Warna),
-    write(' bergerak sebanyak '), write(Langkah), write(' langkah...').
-
-
+    (
+        giliran(Pemain) ->
+            (write('Dadu dikocok...'), nl,
+            acak_dadu_warna(Warna),
+            acak_dadu_angka(Langkah),
+            write('Dadu Angka: '), write(Langkah), nl,
+            write('Dadu Warna: '), write(Warna), nl,
+            atur_tumpukan(Warna, Langkah),
+            write('Unta '), write(Warna),
+            write(' bergerak sebanyak '), write(Langkah), write(' langkah...'),
+            update_poin_dari_jalankan_unta(Pemain),
+            retract(giliran(Pemain)))
+        ;
+        write('Gantian dulu yaa mainnyaa :D'), nl
+    ).
+    
