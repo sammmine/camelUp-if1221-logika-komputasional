@@ -76,7 +76,7 @@ printCamel(Position) :-
     length(List, Len),
     (Len = 0 -> write('           [  ]          ');
      Len = 1 -> get_head_tail(List, H1, T1), write('           ['), printWarna(H1), write(']          ');
-     Len = 2 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), write('         ['), printWarna(H1), write(', '), write(']        ');
+     Len = 2 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), write('         ['), printWarna(H1), write(', '),printWarna(H2), write(']        ');
      Len = 3 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3),  write('       ['), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(']      ');
      Len = 4 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('     ['), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(']    ');
      Len = 5 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('   ['), get_head_tail(T4, H5, T5), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(', '), printWarna(H5), write(']  ');
@@ -110,7 +110,7 @@ printTrap(Position) :-
     write('          (Trap>)        '),
     write('          (Trap<)        '), */
 
-getUntaPadaPosisi(_, []) :- \+ posisi(_, _, _), !.
+getUntaPadaPosisi(_, []) :- \+ posisi_unta(_, _), !.
 getUntaPadaPosisi(Posisi, SortedList) :-
     collect(Posisi, UnsortedList),
     manual_sort(UnsortedList, SortedList).
@@ -122,7 +122,8 @@ extract_unta([(Unta, _) | Rest], [Unta | UntaRest]) :-
 collect(Posisi, List) :-
     collect(Posisi, [], List).
 collect(Posisi, Acc, List) :-
-    posisi(Unta, Posisi, Tinggi),
+    posisi_unta(Unta, Posisi),
+    ketinggian_unta(Unta, Tinggi),
     \+ member((Unta, Tinggi), Acc),
     !,
     collect(Posisi, [(Unta, Tinggi) | Acc], List).

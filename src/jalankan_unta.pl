@@ -50,7 +50,7 @@ acak_dadu_angka(Angka) :-
 :- dynamic(ketinggian_unta/2).
 
 % Inisialisasi posisi unta di garis awal dan ketinggian unta di posisi awal
-inisialisasi :-
+inisialisasi_jalankan_unta :-
     warna_unta(WarnaUnta),
     inisialisasi_unta(WarnaUnta).
 
@@ -112,9 +112,10 @@ pindahkan_tumpukan([Unta|UntaLain], PosisiBaru) :-
 % Fungsi untuk memperbarui ketinggian unta
 update_ketinggian(Warna, PosisiBaru) :-
     % Menemukan unta yang berada di posisi yang lebih tinggi
-    findall(Unta, (posisi_unta(Unta, Posisi), Posisi > PosisiBaru), UntaDiAtas),
+    findall(Unta, (posisi_unta(Unta, PosisiBaru)), UntaDiAtas),
+    write(UntaDiAtas),
     length(UntaDiAtas, Ketinggian),
-    NewKetinggian is Ketinggian + 1, % Jika ada unta di atasnya, ketinggiannya bertambah
+    NewKetinggian is Ketinggian - 1, % Jika ada unta di atasnya, ketinggiannya bertambah
     retract(ketinggian_unta(Warna, _)),
     assertz(ketinggian_unta(Warna, NewKetinggian)).
 
@@ -128,7 +129,7 @@ cekPosisiKetinggian :-
                format('Unta ~w: Posisi = ~w, Ketinggian = ~w~n', [Warna, Posisi, NewKetinggian]))).
 
 % Jalankan unta dan tambahkan poin
-jalankanUnta_main :-
+jalankanUnta :-
     write('Dadu dikocok...'), nl,
     acak_dadu_warna(Warna),
     acak_dadu_angka(Langkah),
@@ -138,7 +139,4 @@ jalankanUnta_main :-
     write('Unta '), write(Warna),
     write(' bergerak sebanyak '), write(Langkah), write(' langkah...').
 
-% Predikat untuk memulai permainan
-jalankanUnta :-
-    inisialisasi,
-    jalankanUnta_main.
+
