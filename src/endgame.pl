@@ -1,9 +1,4 @@
-
-:- dynamic(kartuPemain/2).
-:- dynamic(poinPemain/2). %nama,poin
-
 %scoring
-
 compute_PoinAkhir(_, _, []) :- !.
 compute_PoinAkhir(Pemain, UrutanPilih, [Unta|Tail]) :- (
                                                         UrutanPilih =:= 1 ->
@@ -63,18 +58,20 @@ set_UntaRank(X) :-
 max_Score(_, 0).
 
 find_Winner([Pemain|Tail]) :- set_UntaRank(16),
-                        kartuPemain(Pemain, ListKartu),
-                        compute_PoinAkhir(Pemain, 1, ListKartu),
-                        poinPemain(Pemain, PoinAkhir),
-                        max_Score(_,MaxScore),
-                        (
-                            PoinAkhir > MaxScore ->
-                            retract(max_Score(Pemain0,Score)),
-                            assertz(max_Score(Pemain, PoinAkhir)),
-                        ),
-                        find_Winner(Tail).
+                              pilihanKartuPemain(Pemain, ListKartu),
+                              compute_PoinAkhir(Pemain, 1, ListKartu),
+                              poinPemain(Pemain, PoinAkhir),
+                              max_Score(_,MaxScore),
+                              (
+                                  PoinAkhir > MaxScore ->
+                                  retract(max_Score(Pemain0,Score)),
+                                  assertz(max_Score(Pemain, PoinAkhir)),
+                              ),
+                              find_Winner(Tail).
 
 
-Winner :- max_Score(Pemain, Score),
+Winner :- listPemain(List),
+          find_Winner(List),
+          max_Score(Pemain, Score),
           format('Selamat!! ~w menang dengan ~w poin',[Pemain, Score]).
 
