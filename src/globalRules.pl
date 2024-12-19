@@ -37,3 +37,13 @@ rotate_left(List, 0, List).
 % Check if an element is in a list
 isInList(_, []) :- fail.
 isInList(X, [H|T]) :- X == H; isInList(X, T).
+
+% Remove an element from a list
+remove_element([], _, []).
+
+remove_element([X|Tail], X, Result) :-
+    remove_element(Tail, X, Result).
+
+remove_element([Head|Tail], X, [Head|Result]) :-
+    Head \= X,
+    remove_element(Tail, X, Result).
