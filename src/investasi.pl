@@ -91,6 +91,7 @@ papan_investasi :-
     ).
 
 
-write_out_PapanMember([X|Tail], Idx) :- write(Idx), write('. '), write(X), nl, NewIdx is Idx+1,
+write_out_PapanMember([], 1) :- write('Belum ada investasi'), !, nl.
+write_out_PapanMember([X|Tail], Idx) :- write(Idx), write('. '), write(X), NewIdx is Idx+1,
                                         write_out_PapanMember(Tail, NewIdx).
 write_out_PapanMember([], _) :- nl.
