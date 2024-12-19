@@ -2,3 +2,4 @@
 :- include('./startGame.pl').
 :- include('./globalRules.pl').
 :- include('./cek_info.pl').
+:- include('./displayMap.pl').

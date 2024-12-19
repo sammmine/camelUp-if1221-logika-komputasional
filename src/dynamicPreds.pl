@@ -9,6 +9,8 @@
 :- dynamic(poinPemain/2).
 :- dynamic(trapPemain/2).
 :- dynamic(papanInvestasi/2).
+:- dynamic(trap/3).
+:- dynamic(posisi/3).
 
 :- dynamic(unta/1).
 :- dynamic(turn/1).

@@ -81,7 +81,7 @@ printCamel(Position) :-
      Len = 4 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('     ['), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(']    ');
      Len = 5 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('   ['), get_head_tail(T4, H5, T5), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(', '), printWarna(H5), write(']  ');
      get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write(' ['), get_head_tail(T4, H5, T5), get_head_tail(T5, H6, T6), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(', '), printWarna(H5), write(', '), printWarna(H6),write(']')
-    ),
+    ).
     /*
     write('           [  ]          '),
     write('           [UB]          '),
