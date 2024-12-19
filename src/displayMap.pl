@@ -8,6 +8,7 @@ posisi(hijau, 2, 4).
 posisi(biru, 1, 1).
 */
 displayMap :-
+    (game_in_progress -> 
     printBorder,
     write('|'), printLabel(1), write('|'), printLabel(2), write('|'), printLabel(3), write('|'), printLabel(4), write('|'), printLabel(5), write('|'), nl,
     write('|'), printCamel(1), write('|'), printCamel(2), write('|'), printCamel(3), write('|'), printCamel(4), write('|'), printCamel(5), write('|'), nl,
@@ -28,8 +29,9 @@ displayMap :-
     write('|'), printLabel(13), write('|'), printLabel(12), write('|'), printLabel(11), write('|'), printLabel(10), write('|'), printLabel(9), write('|'), nl,
     write('|'), printCamel(13), write('|'), printCamel(12), write('|'), printCamel(11), write('|'), printCamel(10), write('|'), printCamel(9), write('|'), nl,
     write('|'), printTrap(13), write('|'), printTrap(12), write('|'), printTrap(11), write('|'), printTrap(10), write('|'), printTrap(9), write('|'), nl,
-    printBorder, fail.
-
+    printBorder, fail;
+    write('Sabar yaww, permainan belum dimulaii')
+    ).
     
 
 

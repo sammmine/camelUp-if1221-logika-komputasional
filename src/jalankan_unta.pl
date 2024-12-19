@@ -137,6 +137,8 @@ update_poin_dari_jalankan_unta(Pemain) :-
 % Jalankan unta dan tambahkan poin
 jalankanUnta :-
     (
+    game_in_progress ->
+    (
         giliran(Pemain) ->
             (write('Dadu dikocok...'), nl,
             acak_dadu_warna(Warna),
@@ -150,5 +152,7 @@ jalankanUnta :-
             retract(giliran(Pemain)))
         ;
         write('Gantian dulu yaa mainnyaa :D'), nl
+    );
+    write('Sabar yaww, permainan belum dimulaii'), nl
     ).
     
