@@ -17,3 +17,4 @@
 :- dynamic(giliran/1).
 :- dynamic(unta/1).
 :- dynamic(sisa_trap/2).
+:- dynamic(isEndgame/0).

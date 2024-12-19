@@ -163,7 +163,13 @@ jalankanUnta :-
             write(' bergerak sebanyak '), write(Langkah), write(' langkah...'),
             atur_tumpukan(Warna, Langkah),
             update_poin_dari_jalankan_unta(Pemain),
-            retract(giliran(Pemain)))
+            retract(giliran(Pemain))),
+            
+            posisi_unta(Warna, Hasil),
+            (
+                Hasil > 16 ->
+                    asserta(isEndgame), endGame.
+            )
         ;
         write('Gantian dulu yaa mainnyaa :D'), nl
     );
