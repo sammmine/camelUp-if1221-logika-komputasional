@@ -100,7 +100,7 @@ printCamel(Position) :-
 
 printTrap(Position) :- 
     (
-        trap(_,Position,Tipe) -> 
+        trap(Position,Tipe,_) -> 
         (
             Tipe == maju -> write('          (Trap>)        ');
             write('          (Trap<)        ')

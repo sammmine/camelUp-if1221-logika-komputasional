@@ -1,14 +1,6 @@
-% Fakta-fakta awal
-:- dynamic(trapPemain/2).    % trapPemain(Petak, Pemain)
-:- dynamic(trap/3).          % trap(Petak, Jenis, Pemain)
-:- dynamic(posisi_unta/2).   % posisi_unta(Warna, Posisi)
-:- dynamic(poin_pemain/2).   % poin_pemain(Pemain, Poin)
-:- dynamic(sisa_trap/2).     % sisa_trap(Pemain, Jumlah)
-:- dynamic(giliran/1).       % giliran(Pemain)
-
 % % Inisialisasi pemain dan unta
 % inisialisasi_pemain(Pemain) :-
-%     assertz(poin_pemain(Pemain, 0)),
+%     assertz(poinPemain(Pemain, 0)),
 %     assertz(sisa_trap(Pemain, 1)).  % Setiap pemain memiliki 1 trap awal
 
 % inisialisasi_unta(Warna) :-
@@ -36,10 +28,10 @@ trap_sebelah(Petak) :-
 % Fungsi setelah pemasangan trap
 setelah_pasang_trap(Warna, Pemain, Petak) :-
     trap(Petak, Jenis, Pemain),
-    poin_pemain(Pemain, PoinLama),
+    poinPemain(Pemain, PoinLama),
     PoinBaru is PoinLama + 10,
-    retract(poin_pemain(Pemain, PoinLama)),
-    assertz(poin_pemain(Pemain, PoinBaru)),
+    retract(poinPemain(Pemain, PoinLama)),
+    assertz(poinPemain(Pemain, PoinBaru)),
 
     % Menghapus trap setelah digunakan
     retract(trap(Petak, Jenis, Pemain)),

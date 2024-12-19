@@ -47,7 +47,7 @@ acak_dadu_angka(Angka) :-
 
 % Predikat untuk menggerakkan unta
 :- dynamic(posisi_unta/2).
-:- dynamic(ketinggian_unta/2).
+
 
 % Inisialisasi posisi unta di garis awal dan ketinggian unta di posisi awal
 inisialisasi_jalankan_unta :-
