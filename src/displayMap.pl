@@ -11,7 +11,7 @@ displayMap :-
     (game_in_progress -> 
     printBorder,
     write('|'), printLabel(1), write('|'), printLabel(2), write('|'), printLabel(3), write('|'), printLabel(4), write('|'), printLabel(5), write('|'), nl,
-    write('|'), printCamel(1), write('|'), printCamel(2), write('|'), printCamel(3), write('|'), printCamel(4), write('|'), printCamel(5), write('|'), nl,
+    write('|'), printSFCamel(1), write('|'), printCamel(2), write('|'), printCamel(3), write('|'), printCamel(4), write('|'), printCamel(5), write('|'), nl,
     write('|'), printTrap(1), write('|'), printTrap(2), write('|'), printTrap(3), write('|'), printTrap(4), write('|'), printTrap(5), write('|'), nl,
     printBorder,
     write('|'), printLabel(16), write('|'), write('                         '), write(' '), write('                         '), write(' '), write('                         '), write('|'), printLabel(6), write('|'), nl,
@@ -83,6 +83,18 @@ printCamel(Position) :-
      Len = 4 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('     ['), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(']    ');
      Len = 5 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('   ['), get_head_tail(T4, H5, T5), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(', '), printWarna(H5), write(']  ');
      get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write(' ['), get_head_tail(T4, H5, T5), get_head_tail(T5, H6, T6), printWarna(H1), write(', '), printWarna(H2), write(', '), printWarna(H3), write(', '), printWarna(H4), write(', '), printWarna(H5), write(', '), printWarna(H6),write(']')
+    ).
+printSFCamel(Position) :-
+    getUntaPadaPosisi(Position, ListTuple),
+    extract_unta(ListTuple, List),
+    length(List, Len),
+    (Len = 0 -> write('           [  ]          ');
+     Len = 1 -> get_head_tail(List, H1, T1), write('           ['), printWarna(H1), write(']          ');
+     Len = 2 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), write('         ['), printWarna(H1), write(' '),printWarna(H2), write(']         ');
+     Len = 3 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3),  write('        ['), printWarna(H1), write(' '), printWarna(H2), write(' '), printWarna(H3), write(']       ');
+     Len = 4 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('      ['), printWarna(H1), write(' '), printWarna(H2), write(' '), printWarna(H3), write(' '), printWarna(H4), write(']      ');
+     Len = 5 -> get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('     ['), get_head_tail(T4, H5, T5), printWarna(H1), write(' '), printWarna(H2), write(' '), printWarna(H3), write(' '), printWarna(H4), write(' '), printWarna(H5), write(']    ');
+     get_head_tail(List, H1, T1), get_head_tail(T1, H2, T2), get_head_tail(T2, H3, T3), get_head_tail(T3, H4, T4),  write('   ['), get_head_tail(T4, H5, T5), get_head_tail(T5, H6, T6), printWarna(H1), write(' '), printWarna(H2), write(' '), printWarna(H3), write(' '), printWarna(H4), write(' '), printWarna(H5), write(' '), printWarna(H6),write(']   ')
     ).
     /*
     write('           [  ]          '),
