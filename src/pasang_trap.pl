@@ -6,18 +6,18 @@
 :- dynamic(sisa_trap/2).     % sisa_trap(Pemain, Jumlah)
 :- dynamic(giliran/1).       % giliran(Pemain)
 
-% Inisialisasi pemain dan unta
-inisialisasi_pemain(Pemain) :-
-    assertz(poin_pemain(Pemain, 0)),
-    assertz(sisa_trap(Pemain, 1)).  % Setiap pemain memiliki 1 trap awal
+% % Inisialisasi pemain dan unta
+% inisialisasi_pemain(Pemain) :-
+%     assertz(poin_pemain(Pemain, 0)),
+%     assertz(sisa_trap(Pemain, 1)).  % Setiap pemain memiliki 1 trap awal
 
-inisialisasi_unta(Warna) :-
-    assertz(posisi_unta(Warna, [1, 0])).  % Semua unta mulai di posisi 1 dengan ketinggian 0
+% inisialisasi_unta(Warna) :-
+%     assertz(posisi_unta(Warna, [1, 0])).  % Semua unta mulai di posisi 1 dengan ketinggian 0
 
-% Set giliran pemain
-set_giliran(Pemain) :-
-    retractall(giliran(_)),
-    assertz(giliran(Pemain)).
+% % Set giliran pemain
+% set_giliran(Pemain) :-
+%     retractall(giliran(_)),
+%     assertz(giliran(Pemain)).
 
 % Validasi pemasangan trap
 validasiTrap(Petak, Pemain, sukses) :-
