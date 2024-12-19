@@ -168,7 +168,7 @@ jalankanUnta :-
             posisi_unta(Warna, Hasil),
             (
                 Hasil > 16 ->
-                    asserta(isEndgame), endGame.
+                    asserta(isEndgame), endGame
             )
         ;
         write('Gantian dulu yaa mainnyaa :D'), nl
