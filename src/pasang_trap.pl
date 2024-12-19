@@ -81,7 +81,9 @@ pasangTrap :-
         (
             \+ trap(_,_,Pemain) ->
             input_petak_trap(Petak), Petak1 is Petak - 1, Petak2 is Petak + 1,
-            (
+            (   
+                posisi_unta(_, Petak) ->
+                write('Gagal memasang trap karena terdapat unta pada petak'), nl, fail;
                 (\+(trap(Petak, _, _)), \+(trap(Petak1, _, _)), \+(trap(Petak2, _, _))) ->
                     input_jenis_trap(Jenis),
                     assertz(trap(Petak, Jenis, Pemain)),
