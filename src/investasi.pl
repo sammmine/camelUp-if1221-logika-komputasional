@@ -3,6 +3,7 @@ papanInvestasi(biru, []).
 papanInvestasi(kuning, []).
 papanInvestasi(hijau, []).
 
+
 add_to_Papan(Unta, Pemain) :- retract(papanInvestasi(Unta, List)), 
                               append(List, [Pemain], NewList),
                               write(NewList),nl,
@@ -25,10 +26,21 @@ write_out_PapanMember([], 1) :- write('Belum ada investasi'), !, nl.
 write_out_PapanMember([X|Tail], Idx) :- write(Idx), write('. '), write(X), NewIdx is Idx+1,
                                         write_out_PapanMember(Tail, NewIdx).
 write_out_PapanMember([], _) :- nl.
-                                  
 
+remove_Element(_, [], Result).
+remove_Element(Element, [Element | Tail], Result) :- remove_Element(Element, Tail, Result).                           
+remove_Element(Element, [X | Tail], Result) :- append_tail(Result, X, NewResult),
+                                               remove_Element(Element, Tail, NewResult).
+                                         
 
 invest_Succeed(CurrPemain, Unta, List) :- add_to_Papan(Unta, CurrPemain),
+                                          kartuPemain(Pemain, ListKartu),
+                                          remove_Element(Unta, ListKartu, ResultKartu),
+                                          retract(pilihanKartuPemain(Pemain, ListPilihan)),
+                                          append_tail(ListPilihan, X, NewListPilihan),
+                                          assertz(pilihanKartuPemain(Pemain, NewListPilihan)),
+                                          retract(kartuPemain(Pemain, ListKartu)),
+                                          assertz(kartuPemain(Pemain, ResultKartu)),
                                           papanInvestasi(Unta, NewList),
                                           format('Investasi berhasil! ~w telah berinvestasi pada unta ~w',[CurrPemain, Unta]),nl,
                                           format('~w masuk ke daftar investasi unta ~w',[CurrPemain, Unta]),nl,
@@ -66,9 +78,3 @@ reset_papan :- retractall(papan_investasi(_,_)),
                assertz(papan_investasi(hijau,[])),
                assertz(papan_investasi(biru,[])),
                assertz(papan_investasi(putih,[])).
-             
-             
-
-             
-
-
