@@ -9,7 +9,6 @@
 :- dynamic(sudahKeluar/1).
 :- dynamic(kartuPemain/2).
 :- dynamic(poinPemain/2).
-:- dynamic(trapPemain/2).    % trapPemain(Petak, Pemain)
 :- dynamic(papanInvestasi/2).
 :- dynamic(trap/3).          % trap(Petak, Jenis, Pemain)
 :- dynamic(posisi_unta/2).   % posisi_unta(Warna, Posisi)

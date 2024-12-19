@@ -75,19 +75,33 @@ pindah_unta_helper(Warna,PosisiBaru) :-
     asserta(posisi_unta(Warna, PosisiBaru)),
     update_ketinggian(Warna, PosisiBaru).
 
-% Memperbarui ketinggian unta yang baru bergerak
+% Menggerakkan tumpukan unta
 atur_tumpukan(Warna, Langkah) :- 
     posisi_unta(Warna, PosisiAwal),
     (   Warna = putih ->
         (
-            PosisiAwal = 2 -> PosisiBaru is 2;
-            PosisiAwal = 1 -> PosisiBaru is (PosisiAwal + 16 - Langkah);
-            (PosisiAwal - Langkah) =< 1 -> PosisiBaru is 2;
-            PosisiBaru is PosisiAwal - Langkah
+            PosisiAwal = 2 -> PosisiBaru1 is 2;
+            PosisiAwal = 1 -> PosisiBaru1 is (PosisiAwal + 16 - Langkah);
+            (PosisiAwal - Langkah) =< 1 -> PosisiBaru1 is 2;
+            PosisiBaru1 is PosisiAwal - Langkah
         )
     ;   
-        PosisiBaru is PosisiAwal + Langkah
+        PosisiBaru1 is PosisiAwal + Langkah
     ),
+    (
+        trap(PosisiBaru1, Jenis, Pemilik) ->
+            (
+                Jenis == maju ->
+                    PosisiBaru is PosisiBaru1 + 1;
+                Jenis == mundur ->
+                    PosisiBaru is PosisiBaru1 - 1
+            ), update_poin_dari_jalankan_unta(Pemilik), retract(trap(PosisiBaru1, Jenis, Pemilik)),
+            write('Unta '), write(Warna), write(' menginjak Trap milik '), write(Pemilik), write(' sehingga bergerak '),
+            write(Jenis), write(' 1 langkah!'), nl,
+            write(Pemilik), write(' mendapatkan tambahan 10 poin!'), nl;
+        PosisiBaru is PosisiBaru1
+    ),
+
     % Unta yang berada di atas unta yang bergerak
     findall(Unta, (posisi_unta(Unta, PosisiAwal), Unta \= Warna, 
     ketinggian_unta(Warna, K1), ketinggian_unta(Unta, K2),
@@ -145,9 +159,9 @@ jalankanUnta :-
             acak_dadu_angka(Langkah),
             write('Dadu Angka: '), write(Langkah), nl,
             write('Dadu Warna: '), write(Warna), nl,
-            atur_tumpukan(Warna, Langkah),
             write('Unta '), write(Warna),
             write(' bergerak sebanyak '), write(Langkah), write(' langkah...'),
+            atur_tumpukan(Warna, Langkah),
             update_poin_dari_jalankan_unta(Pemain),
             retract(giliran(Pemain)))
         ;

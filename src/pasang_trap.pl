@@ -1,16 +1,3 @@
-% % Inisialisasi pemain dan unta
-% inisialisasi_pemain(Pemain) :-
-%     assertz(poinPemain(Pemain, 0)),
-%     assertz(sisa_trap(Pemain, 1)).  % Setiap pemain memiliki 1 trap awal
-
-% inisialisasi_unta(Warna) :-
-%     assertz(posisi_unta(Warna, [1, 0])).  % Semua unta mulai di posisi 1 dengan ketinggian 0
-
-% % Set giliran pemain
-% set_giliran(Pemain) :-
-%     retractall(giliran(_)),
-%     assertz(giliran(Pemain)).
-
 % Validasi pemasangan trap
 validasiTrap(Petak, Pemain, sukses) :-
     \+ trap_sebelah(Petak),  % Tidak ada trap di petak tetangga
@@ -28,14 +15,13 @@ trap_sebelah(Petak) :-
 % Fungsi setelah pemasangan trap
 setelah_pasang_trap(Warna, Pemain, Petak) :-
     trap(Petak, Jenis, Pemain),
-    poinPemain(Pemain, PoinLama),
+    poin_pemain(Pemain, PoinLama),
     PoinBaru is PoinLama + 10,
-    retract(poinPemain(Pemain, PoinLama)),
-    assertz(poinPemain(Pemain, PoinBaru)),
+    retract(poin_pemain(Pemain, PoinLama)),
+    assertz(poin_pemain(Pemain, PoinBaru)),
 
     % Menghapus trap setelah digunakan
     retract(trap(Petak, Jenis, Pemain)),
-    retract(trapPemain(Petak, Pemain)),
 
     % Jika pemain memilih trap maju
     (   Jenis = maju ->
@@ -64,28 +50,51 @@ pindah_unta(Warna, Langkah) :-
         write('Unta '), write(Warna), write(' berpindah ke petak '), write(PosisiBaru), write('.\n')
     ).
 
-% Pasang trap
+input_petak_trap(Petak) :-
+write('Masukkan kode petak (3-16): '), read(Petak1),
+(
+    \+ number(Petak1) ->
+        write('Kode tidak valid!'),
+        input_trap(Petak);
+    Petak1 =< 16, Petak1 > 2 ->
+        Petak is Petak1;
+    write('Kode tidak valid!'),
+    input_petak_trap(Petak)
+).
+
+input_jenis_trap(Jenis) :-
+write('Masukkan jenis Trap (maju/mundur): '), read(Jenis1),
+(
+    Jenis1 == maju ->
+        Jenis = Jenis1;
+    Jenis1 == mundur ->
+        Jenis = Jenis1;
+    write('Kode tidak valid!'),
+    input_jenis_trap(Jenis)
+).
+
 pasangTrap :-
-    giliran(Pemain),
-    sisa_trap(Pemain, Sisa),
-    Sisa > 0,
-    write('Masukkan kode petak: '), read(Petak),
-    number(Petak),
-    (   Petak =< 16, Petak > 1 ->
-        write('Masukkan jenis trap (maju/mundur): '), read(Jenis),
-        validasiTrap(Petak, Pemain, HasilValidasi),
-        (   HasilValidasi = sukses ->
-            retract(sisa_trap(Pemain, Sisa)),
-            SisaBaru is Sisa - 1,
-            assertz(sisa_trap(Pemain, SisaBaru)),
-            assertz(trap(Petak, Jenis, Pemain)),
-            assertz(trapPemain(Petak, Pemain)),
-            write('Trap berhasil dipasang. Unta yang mendarat pada petak tersebut akan '), write(Jenis), write(' 1 petak.\n'),
-            write(Pemain), write(' akan mendapatkan 10 poin ketika ada unta yang mendarat di petak tersebut.\n'),
-            write('Sisa trap '), write(Pemain), write(': '), write(SisaBaru), write('.\n')
-        ;   write('Trap gagal dipasang.\nPastikan tidak ada 2 trap di petak yang bertetangga.\n'),
-            write('Sisa trap '), write(Pemain), write(': '), write(Sisa), write('.\n')
-        )
-    ;   write('Petak tidak valid. Masukkan petak antara 2 dan 16.\n'),
-        write('Sisa trap '), write(Pemain), write(': '), write(Sisa), write('.\n')
-    ).
+(
+    game_in_progress ->
+    (
+        giliran(Pemain) ->
+        (
+            \+ trap(_,_,Pemain) ->
+            input_petak_trap(Petak), Petak1 is Petak - 1, Petak2 is Petak + 1,
+            (
+                (\+(trap(Petak, _, _)), \+(trap(Petak1, _, _)), \+(trap(Petak2, _, _))) ->
+                    input_jenis_trap(Jenis),
+                    assertz(trap(Petak, Jenis, Pemain)),
+                    write('Trap berhasil dipasang. Unta yang mendarat pada petak tersebut akan '),
+                    write(Jenis),
+                    write(' 1 petak.'), nl,
+                    write(Pemain), write(' akan mendapatkan 10 poin ketika ada unta yang mendarat di petak tersebut'), nl,
+                    write('Sisa trap '), write(Pemain), write(': 0'), nl;
+                write('Gagal memasang trap karena terdapat trap lain di dekat petak'), nl, fail
+            );
+            write('Kamu udah masang trapp, jadi gabisa pasang lagii'), nl
+        ), retract(giliran(Pemain));
+        write('Gantian pemain lain dulu yaww'), nl
+    );
+    write('Sabar yaa, permainannya belum jalann'), nl
+).
