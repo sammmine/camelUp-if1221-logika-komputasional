@@ -30,6 +30,12 @@ startGame :-
             % Inisialisasi kartu pemain
             initKartuPemain(NewCurrentUrutan),
 
+            % Inisialisasi investasi
+            asserta(invest_unta(merah, [])),
+            asserta(invest_unta(kuning, [])),
+            asserta(invest_unta(hijau, [])),
+            asserta(invest_unta(biru, [])),
+
             % Inisialisai poin pemain
             nl, initPoinPemain(NewCurrentUrutan),
 
