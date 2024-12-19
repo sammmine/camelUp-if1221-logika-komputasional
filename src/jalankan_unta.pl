@@ -113,7 +113,6 @@ pindahkan_tumpukan([Unta|UntaLain], PosisiBaru) :-
 update_ketinggian(Warna, PosisiBaru) :-
     % Menemukan unta yang berada di posisi yang lebih tinggi
     findall(Unta, (posisi_unta(Unta, PosisiBaru)), UntaDiAtas),
-    write(UntaDiAtas),
     length(UntaDiAtas, Ketinggian),
     NewKetinggian is Ketinggian - 1, % Jika ada unta di atasnya, ketinggiannya bertambah
     retract(ketinggian_unta(Warna, _)),
