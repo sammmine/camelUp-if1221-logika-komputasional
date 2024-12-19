@@ -1,49 +1,61 @@
 startGame :-
-    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
-    nl, write('SELAMAT DATANG DI GAME CAMEL UP!'), nl, nl,
-
-    write('Masukkan jumlah pemain: '),
-    read(InputJumlahPemain),
-    (validasiJumlahPemain(InputJumlahPemain) ->
-        % Inisialisasi semua pemain
-        asserta(jumlahPemain(InputJumlahPemain)),
-        asserta(listPemain([])),
-        inputNamaPemain(InputJumlahPemain, InputJumlahPemain),
-
-        % Membuat urutan pemain
-        listPemain(CurrentListPemain),
-        asserta(urutanPemain([])),
-        randomizeUrutanPemain(CurrentListPemain, InputJumlahPemain),
-        urutanPemain(NewCurrentUrutan),
-        nl, write('Urutan Pemain: '), printUrutanPemain(NewCurrentUrutan),
-
-        nl, nl, write('Setiap pemain mendapatkan 4 kartu, 30 poin dan 1 trap.'), nl, nl,
-
-        % Inisialisasi kartu pemain
-        initKartuPemain(NewCurrentUrutan),
-
-        % Inisialisai poin pemain
-        nl, initPoinPemain(NewCurrentUrutan),
-
-        % Inisialisasi trap pemain
-        nl, initTrapPemain(NewCurrentUrutan),
-
-        % Start the game
-        nl, write('GAME SIAP DIMULAI!'),
-
-        % Init pemain pertama 
-        urutanPemain(UrutanPemain),
-        [PemainSekarang|_] = UrutanPemain,
-        asserta(giliran(PemainSekarang)),
-
-        % Play, untuk pemain pertama
-        nl, nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
-        write('Hey, '), write(PemainSekarang), write('!'),
-        main_menu
+    (
+        game_in_progress -> 
+            nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
+            write('Permainan Sudah Dimulai!'), nl,
+            write('Silakan Selesaikan Permainan Terlebih Dahulu!'), nl,
+            write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
         
-    ; nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl,
-    write('Silakan input jumlah pemain kembali.'), nl, nl,
-    startGame
+        ;
+
+        nl, write('SELAMAT DATANG DI GAME CAMEL UP!'), nl, nl,
+
+        write('Masukkan jumlah pemain: '),
+        read(InputJumlahPemain),
+        (validasiJumlahPemain(InputJumlahPemain) ->
+            % Inisialisasi semua pemain
+            asserta(jumlahPemain(InputJumlahPemain)),
+            asserta(listPemain([])),
+            inputNamaPemain(InputJumlahPemain, InputJumlahPemain),
+
+            % Membuat urutan pemain
+            listPemain(CurrentListPemain),
+            asserta(urutanPemain([])),
+            randomizeUrutanPemain(CurrentListPemain, InputJumlahPemain),
+            urutanPemain(NewCurrentUrutan),
+            nl, write('Urutan Pemain: '), printUrutanPemain(NewCurrentUrutan),
+
+            nl, nl, write('Setiap pemain mendapatkan 4 kartu, 30 poin dan 1 trap.'), nl, nl,
+
+            % Inisialisasi kartu pemain
+            initKartuPemain(NewCurrentUrutan),
+
+            % Inisialisai poin pemain
+            nl, initPoinPemain(NewCurrentUrutan),
+
+            % Inisialisasi trap pemain
+            nl, initTrapPemain(NewCurrentUrutan),
+
+            % Start the game
+            nl, nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+            nl, write('GAME SIAP DIMULAI!'), nl,
+
+            % Init pemain pertama 
+            urutanPemain(UrutanPemain),
+            [PemainSekarang|_] = UrutanPemain,
+            asserta(giliran(PemainSekarang)),
+
+            % Play, untuk pemain pertama
+            
+            write('Hey, '), write(PemainSekarang), write('!'),
+            asserta(game_in_progress),
+            main_menu
+            
+        ; nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl, 
+        write('Silakan input jumlah pemain kembali.'), nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
+        startGame
+        )  
+            
     ).
 
 
@@ -74,15 +86,21 @@ inputNamaPemain(0, Jumlah) :- !.
 inputNamaPemain(Count, Jumlah) :-
     PrintNomor is Jumlah - Count + 1,
     write('Masukkan nama pemain '), write(PrintNomor), write(': '), read(Pemain),
-    
-    % Error handling nama pemain sama
-
-    listPemain(OldListPemain),
-    append_tail(OldListPemain, Pemain, Result),
-    retract(listPemain(OldListPemain)),
-    asserta(listPemain(Result)),
-    Count1 is Count - 1,
-    inputNamaPemain(Count1, Jumlah).
+    (
+        \+ pemain(Pemain) -> 
+            asserta(pemain(Pemain)),
+            listPemain(OldListPemain),
+            append_tail(OldListPemain, Pemain, Result),
+            retract(listPemain(OldListPemain)),
+            asserta(listPemain(Result)),
+            Count1 is Count - 1,
+            inputNamaPemain(Count1, Jumlah)
+        ;
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'),
+        nl, write('Nama pemain sudah ada!'),
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+        inputNamaPemain(Count, Jumlah)
+    ).
 
 
 /* Algoritma Randomize Urutan Pemain:
