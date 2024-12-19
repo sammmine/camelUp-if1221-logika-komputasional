@@ -14,6 +14,5 @@
 :- dynamic(trap/3).
 :- dynamic(posisi/3).
 :- dynamic(pilihanKartuPemain/2).
-
-% next_turn
 :- dynamic(giliran/1).
+:- dynamic(unta/1).
