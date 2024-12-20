@@ -1,7 +1,4 @@
 startGame :-
-    retractall(pemain(_)),
-    retractall(listPemain(_)),
-    retractall(urutanPemain(_)),
     (
         game_in_progress -> 
             nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
@@ -63,7 +60,11 @@ startGame :-
             asserta(game_in_progress),
             main_menu
             
-        ; nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl, 
+        ; 
+        retractall(pemain(_)),
+        retractall(listPemain(_)),
+        retractall(urutanPemain(_)),
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, write('Maaf, untuk bermain Camel POP! Anda butuh 2 sampai 4 pemain!'), nl, 
         write('Silakan input jumlah pemain kembali.'), nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl,
         startGame
         )  

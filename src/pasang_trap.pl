@@ -54,12 +54,12 @@ input_petak_trap(Petak) :-
 write('Masukkan kode petak (3-16): '), read(Petak1),
 (
     \+ number(Petak1) ->
-        write('Kode tidak valid!'),
-        input_trap(Petak);
+        nl, nl, write('Masukan tidak valid!'), nl, nl,
+        input_petak_trap(Petak);
     Petak1 =< 16, Petak1 > 2 ->
         Petak is Petak1;
-    nl, write('Masukan tidak valid!'), nl,
-    input_petak_trap(Petak)
+        nl, nl, write('Masukan tidak valid!'), nl, nl,
+        input_petak_trap(Petak)
 ).
 
 input_jenis_trap(Jenis) :-
@@ -69,7 +69,7 @@ write('Masukkan jenis Trap (maju/mundur): '), read(Jenis1),
         Jenis = Jenis1;
     Jenis1 == mundur ->
         Jenis = Jenis1;
-    nl, write('Masukan tidak valid!'), nl,
+    nl, nl, write('Masukan tidak valid!'), nl, nl,
     input_jenis_trap(Jenis)
 ).
 
