@@ -18,16 +18,16 @@ investasi :-
                                     append_tail(ListPemain, CurrentPemain, NewListPemain),
                                     retract(invest_unta(WarnaUnta, ListPemain)),
                                     asserta(invest_unta(WarnaUnta, NewListPemain)),
+                                    format('Investasi berhasil! ~w telah berinvestasi pada unta ~w',[Pemain, WarnaUnta]),nl,
+                                    format('~w masuk ke daftar investasi unta ~w',[Pemain, WarnaUnta]),nl,
+                                    write_out_Papan(WarnaUnta, NewListPemain, 1),
 
                                     % Kurangi Kartu Pemain
                                     remove_element(ListKartuPemain, WarnaUnta, NewListKartuPemain),
                                     retract(kartuPemain(CurrentPemain, ListKartuPemain)),
                                     asserta(kartuPemain(CurrentPemain, NewListKartuPemain)),
 
-                                    retract(giliran(CurrentPemain)),
-
-                                    write(Pemain), write(' berhasil investasi unta warna '), write(WarnaUnta), write('!'), nl
-                                    
+                                    retract(giliran(CurrentPemain))
                                 ;
                                 nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
                                 write('Sepertinya kamu sudah menginvestasikan unta warna '), write(WarnaUnta), write('!'), nl,
@@ -93,6 +93,11 @@ papan_investasi :-
         nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
     ).
 
+write_out_Papan(Unta ,List, Idx) :- format('Papan investasi unta ~w saat ini: ',[Unta]),nl,
+                                    write('+---------------------+'),nl,
+                                    write('|   INVESTASI UNTA    |'),nl,
+                                    write('+---------------------+'),nl,
+                                    write_out_PapanMember(List,Idx), nl.
 
 write_out_PapanMember([], 1) :- write('Belum ada investasi'), !, nl.
 write_out_PapanMember([X|Tail], Idx) :- write(Idx), write('. '), write(X), nl, NewIdx is Idx+1,
