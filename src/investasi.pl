@@ -24,7 +24,10 @@ investasi :-
                                     retract(kartuPemain(CurrentPemain, ListKartuPemain)),
                                     asserta(kartuPemain(CurrentPemain, NewListKartuPemain)),
 
-                                    retract(giliran(CurrentPemain))
+                                    retract(giliran(CurrentPemain)),
+
+                                    write(Pemain), write(' berhasil investasi unta warna '), write(WarnaUnta), write('!'), nl
+                                    
                                 ;
                                 nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
                                 write('Sepertinya kamu sudah menginvestasikan unta warna '), write(WarnaUnta), write('!'), nl,
@@ -92,6 +95,6 @@ papan_investasi :-
 
 
 write_out_PapanMember([], 1) :- write('Belum ada investasi'), !, nl.
-write_out_PapanMember([X|Tail], Idx) :- write(Idx), write('. '), write(X), NewIdx is Idx+1,
+write_out_PapanMember([X|Tail], Idx) :- write(Idx), write('. '), write(X), nl, NewIdx is Idx+1,
                                         write_out_PapanMember(Tail, NewIdx).
 write_out_PapanMember([], _) :- nl.
