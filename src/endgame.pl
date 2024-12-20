@@ -1,79 +1,88 @@
+buat_tuple([], []).
+buat_tuple([Warna | TailWarna], [Tuple | TailTuple]) :-
+    posisi_unta(Warna, Posisi),
+    ketinggian(Warna, Ketinggian),
+    Tuple = (Warna, Posisi, Ketinggian),
+    buat_tuple(TailWarna, TailTuple).
 
-compute_PoinAkhir(_, _, []) :- !.
-compute_PoinAkhir(Pemain, UrutanPilih, [Unta|Tail]) :- (
-                                                        UrutanPilih = 1 ->
-                                                        leaderboard_Unta(List),
-                                                        find_in_Leaderboard(Unta, List, Rank),
-                                                        (
-                                                          Rank = 1 ->
-                                                            add_poinPemain(Pemain, 50),
-                                                         ;
-                                                          Rank = 2 -> 
-                                                            add_poinPemain(Pemain, 30),
-                                                         ;
-                                                          Rank = 3 ; Rank = 4 ->
-                                                            add_poinPemain(Pemain, 20)
-                                                        ),
-                                                        ;
-                                                         UrutanPilih = 2 -> 
-                                                          add_poinPemain(Pemain, 10),
-                                                        ;
-                                                         UrutanPilih = 3 ->
-                                                          add_poinPemain(Pemain, 5)
-                                                       ),
-                                                       NextUrutan is UrutanPilih + 1,
-                                                       compute_PoinAkhir(Pemain, NextUrutan, Tail).
+kumpulkan_warna(WarnaList) :-
+    kumpulkan_warna_helper(WarnaList, []).
 
-add_poinPemain(Pemain, Poin) :- retract(poinPemain(Pemain, PoinPemain)), PoinPemain1 is PoinPemain + Poin,
-                                asserta(poinPemain(Pemain, PoinPemain1)).
+kumpulkan_warna_helper(Result, Acc) :-
+    posisi_unta(Warna, _),
+    \+ member(Warna, Acc),
+    !,
+    kumpulkan_warna_helper(Result, [Warna | Acc]).
+kumpulkan_warna_helper(Result, Result).
 
-reset_poinPemain(Pemain) :- poinPemain(Pemain, 0).
+unsorted_winner(TupleList) :-
+    kumpulkan_warna(WarnaList),
+    buat_tuple(WarnaList, TupleList).
 
-leaderboard_Unta([]).
+max_element([X], X).
+max_element([(W1, P1, K1), (W2, P2, K2) | Tail], Max) :-
+    (P1 < P2 ; (P1 = P2, K1 < K2)),
+    max_element([(W2, P2, K2) | Tail], Max).
+max_element([(W1, P1, K1), (W2, P2, K2) | Tail], Max) :-
+    (P1 > P2 ; (P1 = P2, K1 >= K2)),
+    max_element([(W1, P1, K1) | Tail], Max).
 
-find_in_Leaderboard(Unta, [Unta|_], Rank) :- !. 
-find_in_Leaderboard(Unta, [_|Tail], Rank) :- Rank1 is Rank + 1, find_in_Leaderboard(Unta, Tail, Rank1).
+sort_winner([], []).
+sort_winner(Unsorted, [Max | SortedTail]) :-
+    max_element(Unsorted, Max),
+    remove_element(Unsorted, Max, Rest),
+    sort_winner(Rest, SortedTail).
 
-add_to_UntaRank(6) :- !.
-add_to_UntaRank(Height) :- posisi(Unta, _, Height), retract(leaderboard_Unta(List)) 
-                           asserta(leaderboard_Unta([Unta|List])), Height1 is Height + 1,
-                           add_to_UntaRank(Height1).
+hitung_investasi(WarnaUntaMenang) :-
+    invest_unta(WarnaUntaMenang, ListNamaPemain),
+    beri_poin_pemain(ListNamaPemain, 1).
 
-set_UntaRank(1) :- !.
-set_UntaRank(X) :- 
-                   (
-                    posisi(_, X ,_) -> 
-                    add_to_UntaRank(0),
-                   ),
-                   X1 is X - 1,
-                   set_UntaRank(X1).
+beri_poin_pemain([], _).
+beri_poin_pemain([Nama | Tail], Posisi) :-
+    poin_tambahan(Posisi, Poin),
+    (poinPemain(Nama, PoinLama) ->
+        PoinBaru is PoinLama + Poin,
+        retract(poinPemain(Nama, PoinLama)),
+        assertz(poinPemain(Nama, PoinBaru))
+    ;
+        assertz(poinPemain(Nama, Poin))
+    ),
+    PosisiBaru is Posisi + 1,
+    beri_poin_pemain(Tail, PosisiBaru).
 
-max_Score(_, 0).
+poin_tambahan(1, 50).
+poin_tambahan(2, 30).
+poin_tambahan(3, 20).
+poin_tambahan(4, 20).
 
-find_Winner([Pemain|Tail]) :- set_UntaRank(16),
-                              pilihanKartuPemain(Pemain, ListKartu),
-                              compute_PoinAkhir(Pemain, 1, ListKartu),
-                              poinPemain(Pemain, PoinAkhir),
-                              max_Score(_,MaxScore),
-                              (
-                                  PoinAkhir > MaxScore ->
-                                  retract(max_Score(Pemain0,Score)),
-                                  asserta(max_Score(Pemain, PoinAkhir)),
-                              ),
-                              find_Winner(Tail).
+sort_pemain_berdasarkan_poin(SortedPemain) :-
+    findall((Nama, Poin), poinPemain(Nama, Poin), SemuaPemain),
+    sort_poin_desc(SemuaPemain, SortedPemain).
 
-endGame :-
-    (
-        is_endgame -> 
-            nl, write('GAME OVER.....'), nl,
-            listPemain(List),
-            find_Winner(List),
-            max_Score(Pemain, Score),
-            format('SELAMAT, ~w MENANG DENGAN ~w POIN!!!',[Pemain, Score])
-        ;
-        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
-        write('Permainan Belum Berakhir...'), nl,
-        write('Silakan Selesaikan Permainan Terlebih Dahulu!'), nl,
-        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
-    ).
+sort_poin_desc([], []).
+sort_poin_desc(Unsorted, [Max | SortedTail]) :-
+    max_poin(Unsorted, Max),
+    remove_element(Unsorted, Max, Rest),
+    sort_poin_desc(Rest, SortedTail).
 
+max_poin([X], X).
+max_poin([(N1, P1), (N2, P2) | Tail], Max) :-
+    (P1 >= P2 -> max_poin([(N1, P1) | Tail], Max)
+    ; max_poin([(N2, P2) | Tail], Max)).
+
+endGame :- 
+    unsorted_winner(Unsorted),
+    sort_winner(Unsorted, [(WarnaMenang, PosisiMenang, KetinggianMenang) | _]),
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
+    nl, write('----- GAME OVER -----'), nl, nl,
+    write('Unta pemenangnya adalah: '), nl,
+    write('Warna: '), write(WarnaMenang), nl,
+    write('Posisi: '), write(PosisiMenang), nl,
+    write('Ketinggian: '), write(KetinggianMenang), nl,
+    hitung_investasi(WarnaMenang),
+    sort_pemain_berdasarkan_poin([PemenangPemain | Tail]),
+    write('Peringkat Pertama: '), nl,
+    write(PemenangPemain), nl,
+    retractall(_),
+    nl, write(' --- SELAMAT UNTUK PEMENANG DAN PARA PEMAIN ---'), nl,
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊').
