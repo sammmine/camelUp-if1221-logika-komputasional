@@ -32,6 +32,6 @@ startGame.
 | NIM | Nama | Tugas |
 | :---: | :---: | :---: |
 | 13523125 | Dita Maheswari | jalankanUnta, pasangTrap |
-| 13522131 | Ahmad Wafi Idzharulhaqq | investasi, papan_investasi, endgame |
+| 13522131 | Ahmad Wafi Idzharulhaqq | investasi, papan_investasi |
 | 13523135 | Ahmad Syafiq | displayMap, endGame, integrate & debug |
 | 13523138 | Samantha Laqueenna Ginting | startGame, cek_info, next_turn |
