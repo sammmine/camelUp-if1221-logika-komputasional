@@ -7,3 +7,4 @@
 :- include('./jalankan_unta.pl').
 :- include('./investasi.pl').
 :- include('./pasang_trap.pl').
+:- include('./endgame.pl').

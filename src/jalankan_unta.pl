@@ -14,10 +14,6 @@ pilih_acak(List, Elemen) :-
     random(0, Panjang, Indeks),
     nth0(Indeks, List, Elemen). % Indeks dimulai dari 0
 
-% Check if an element is in a list
-isInList(_, []) :- fail.
-isInList(X, [H|T]) :- X == H; isInList(X, T).
-
 % Immplementasi hapus list
 hapus_elemen([], _, []).
 hapus_elemen([H|T], RemoveList, Result) :-
@@ -56,7 +52,7 @@ inisialisasi_jalankan_unta :-
 
 inisialisasi_unta([]).
 inisialisasi_unta([Warna|T]) :-
-    assertz(posisi_unta(Warna, 1)), % Semua unta mulai di posisi 1
+    assertz(posisi_unta(Warna, 10)), % Semua unta mulai di posisi 1
     assertz(ketinggian_unta(Warna, 0)), % Semua unta mulai dengan ketinggian 0
     inisialisasi_unta(T).
 
