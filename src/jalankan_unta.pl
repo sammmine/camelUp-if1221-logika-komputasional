@@ -52,7 +52,7 @@ inisialisasi_jalankan_unta :-
 
 inisialisasi_unta([]).
 inisialisasi_unta([Warna|T]) :-
-    assertz(posisi_unta(Warna, 10)), % Semua unta mulai di posisi 1
+    assertz(posisi_unta(Warna, 0)), % Semua unta mulai di posisi 1
     assertz(ketinggian_unta(Warna, 0)), % Semua unta mulai dengan ketinggian 0
     inisialisasi_unta(T).
 
