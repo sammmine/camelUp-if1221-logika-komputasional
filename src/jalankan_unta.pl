@@ -156,8 +156,13 @@ jalankanUnta :-
                     asserta(isEndgame), endGame
             )
         ;
-        write('Gantian dulu yaa mainnyaa :D'), nl
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+        write('Silakan Berganti Pemain Terlebih Dahulu Dengan Melakukan Command next_turn.'), nl,
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
     );
-    write('Sabar yaww, permainan belum dimulaii'), nl
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+    write('Permainan Belum Dimulai...'), nl,
+    write('Silakan Lakukan Command startGame Terlebih Dahulu!'), nl,
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
     ).
     
