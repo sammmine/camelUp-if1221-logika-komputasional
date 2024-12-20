@@ -96,7 +96,12 @@ pasangTrap :-
             );
             write('Kamu udah masang trapp, jadi gabisa pasang lagii'), nl
         ), retract(giliran(Pemain));
-        write('Gantian pemain lain dulu yaww'), nl
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+        write('Silakan Berganti Pemain Terlebih Dahulu Dengan Melakukan Command next_turn.'), nl,
+        nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
     );
-    write('Sabar yaa, permainannya belum jalann'), nl
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
+    write('Permainan Belum Dimulai...'), nl,
+    write('Silakan Lakukan Command startGame Terlebih Dahulu!'), nl,
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl
 ).
