@@ -110,7 +110,8 @@ max_poin([(N1, P1), (N2, P2) | Tail], Max) :-
     ; max_poin([(N2, P2) | Tail], Max)).
 
 endGame :- 
-    unsorted_winner(Unsorted),
+  (isEndgame ->
+    (unsorted_winner(Unsorted),
     sort_winner(Unsorted, [(WarnaMenang, PosisiMenang, KetinggianMenang) | _]),
     sort_winner(Unsorted, Sorted), 
     extract_warna_unta(Sorted, UrutanMenangUnta), 
@@ -123,7 +124,9 @@ endGame :-
     printKemenangan(UrutanMenangPemain, 1),
     retract(game_in_progress), retract(isEndgame),
     nl, write(' --- SELAMAT UNTUK PEMENANG DAN PARA PEMAIN ---'), nl,
-    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊').
+    nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'));
+  write('Mau ngapain hayoo'), nl
+  ).
 
   printKemenangan([],_) :- !.
   printKemenangan([(Nama, Poin)|Rest], UrutanMenang) :-
