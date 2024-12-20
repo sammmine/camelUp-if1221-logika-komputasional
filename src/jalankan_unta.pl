@@ -60,19 +60,9 @@ inisialisasi_unta([Warna|T]) :-
     assertz(ketinggian_unta(Warna, 0)), % Semua unta mulai dengan ketinggian 0
     inisialisasi_unta(T).
 
-% Fungsi untuk memindahkan unta hanya jika warna yang sama keluar
-pindah_unta(Warna, Langkah) :- 
-    posisi_unta(Warna, PosisiLama),
-    (   Warna = putih -> 
-        PosisiBaru is PosisiLama - Langkah  % Unta putih bergerak mundur
-    ;   
-        PosisiBaru is PosisiLama + Langkah   % Unta lain bergerak maju
-    ),
-    pindah_unta_helper(Warna,PosisiBaru).
-
 pindah_unta_helper(Warna,PosisiBaru) :-
     retract(posisi_unta(Warna, PosisiLama)),
-    asserta(posisi_unta(Warna, PosisiBaru)),
+    assertz(posisi_unta(Warna, PosisiBaru)),
     update_ketinggian(Warna, PosisiBaru).
 
 % Menggerakkan tumpukan unta
@@ -109,12 +99,7 @@ atur_tumpukan(Warna, Langkah) :-
     % Pindahkan unta yang bergerak
     pindah_unta_helper(Warna, PosisiBaru),
     % Pindahkan unta yang berada di atasnya
-    pindahkan_tumpukan(UntaDiAtas, PosisiBaru),
-    % Update ketinggian unta yang baru bergerak
-    retract(ketinggian_unta(Warna, _)),
-    findall(Unta, posisi_unta(Unta, PosisiBaru), UntaDiPosisiBaru), % Temukan semua unta di posisi yang baru
-    length(UntaDiPosisiBaru, NewKetinggian), % Hitung jumlah unta di posisi yang baru
-    assertz(ketinggian_unta(Warna, NewKetinggian)).
+    pindahkan_tumpukan(UntaDiAtas, PosisiBaru).
 
     
 
@@ -132,7 +117,7 @@ update_ketinggian(Warna, PosisiBaru) :-
     NewKetinggian is Ketinggian - 1, % Jika ada unta di atasnya, ketinggiannya bertambah
     retract(ketinggian_unta(Warna, _)),
     assertz(ketinggian_unta(Warna, NewKetinggian)).
-
+    
 % Menampilkan posisi akhir dan ketinggian unta (buat debugging)
 cekPosisiKetinggian :-
     write('Posisi dan ketinggian unta akhir:'), nl,

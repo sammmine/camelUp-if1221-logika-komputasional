@@ -3,7 +3,7 @@ next_turn :-
         game_in_progress -> 
             ( giliran(Pemain) -> 
                 nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'),
-                nl, write('Hmm... Sepertinya Kamu Belum Jalan, '), write(Pemain), write('...'), nl, 
+                nl, write('Hmm... Sepertinya Kamu Belum Jalan, '), write(Pemain), write('...'), nl, !,
                 belum_jalan_menu
                 
                 ; 
@@ -20,7 +20,7 @@ next_turn :-
 
                 % Play
                 nl, write('₊✩‧₊˚౨ৎ˚₊✩‧₊'), nl, nl,
-                write('Hey, '), write(PemainBerikutnya), write('!'), nl,
+                write('Hey, '), write(PemainBerikutnya), write('!'), nl, !,
                 main_menu
             )
         
